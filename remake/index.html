@@ -333,6 +333,14 @@ body.pz #sks,body.pz .sks,body.pz #myth{filter:brightness(.55);pointer-events:no
 .gnud{display:flex;flex-direction:column;gap:6px;align-items:center;margin:10px auto 2px;max-width:320px;background:rgba(255,255,255,.1);border:1.5px solid #ffd23d;border-radius:14px;padding:10px 12px}.gnud span{font-size:12.5px;color:#e2d8ff}.gnud button{border:0;border-radius:12px;padding:8px 18px;background:#fff;color:#241a4e;font-weight:800}
 @media (prefers-reduced-motion:reduce){.gbig:active{transform:none}}
 main{position:fixed;top:0;bottom:0;left:0;right:0;height:auto!important}#toast{font-size:15px}
+.res{position:relative;z-index:31;margin-top:calc(var(--xtra,0px)*.25)}
+.res .chip{min-width:0;flex:0 1 auto}
+.res .sks{flex:none;position:relative;z-index:2}
+@media (max-width:420px){.res .chip{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:5px;row-gap:1px;padding:3px 10px 3px 4px;border-radius:16px}.res .chip svg{grid-row:1/3}.res .chip b{grid-column:2}.res .chip span{grid-column:2;font-size:10px;line-height:1}}
+.db{min-height:calc(58px + var(--xtra,0px)*.75)}#sum{min-height:calc(72px + var(--xtra,0px)*.75)}
+@media (max-height:700px){.db{min-height:calc(52px + var(--xtra,0px)*.75)}#sum{min-height:calc(62px + var(--xtra,0px)*.75)}}
+#toast{top:13%;bottom:auto}#myth{border-radius:24px;align-self:end}#toast.meta{top:calc(env(safe-area-inset-top) + 96px);bottom:auto}
+
 </style>
 </head>
 <body>
@@ -1347,7 +1355,7 @@ function draw(dt){
  if(cardQ){cardQ.t-=dt;drawCard();if(cardQ.t<=0)cardQ=null}if(S.koT>0)drawKO();else if(S.mkoT>0)drawMiniKO()}
 function drawMiniKO(){const k=.9-S.mkoT,c=ctx;c.save();c.fillStyle='rgba(5,15,50,'+Math.min(.4,k*2)+')';c.fillRect(0,0,W,H);const sc=k<.15?1.8-k/.15*.8:1;c.translate(W/2,CY-6);c.scale(sc,sc);c.textAlign='center';c.font='400 34px "Black Han Sans",sans-serif';c.lineWidth=7;c.strokeStyle='#120c38';c.strokeText('중간 보스 격파!',0,0);c.fillStyle='#ffe066';c.fillText('중간 보스 격파!',0,0);c.font='400 15px "Black Han Sans",sans-serif';c.fillStyle='#fff';c.fillText('능력치를 하나 골라요',0,24);c.restore()}
 function drawKO(){const k=1.5-S.koT,c=ctx;c.save();c.fillStyle='rgba(5,15,50,'+Math.min(.55,k*2)+')';c.fillRect(0,0,W,H);const sc=k<.18?2.2-k/.18*1.2:1;c.translate(W/2,CY-10);c.rotate(-.08);c.scale(sc,sc);c.textAlign='center';c.font='400 50px "Black Han Sans",sans-serif';c.lineWidth=8;c.strokeStyle='#120c38';c.strokeText('보스 처치!',0,0);c.fillStyle='#ffe066';c.fillText('보스 처치!',0,0);c.font='400 18px "Black Han Sans",sans-serif';c.fillStyle='#fff';c.fillText(S.inn+'웨이브 보스 격파',0,30);c.restore();for(let b=0;b<3;b++){const tb=.25+b*.22;if(k<tb)continue;const a=Math.min(1,(k-tb)*6),x=W/2+(b-1)*46,y=CY+50,r=15*(1+(1-a)*.8);c.save();c.globalAlpha=a;c.fillStyle='#fff';c.beginPath();c.arc(x,y,r,0,6.283);c.fill();c.strokeStyle='#e8344d';c.lineWidth=2;c.beginPath();c.arc(x-r*1.25,y,r,-.6,.6);c.stroke();c.beginPath();c.arc(x+r*1.25,y,r,Math.PI-.6,Math.PI+.6);c.stroke();c.restore()}}
-function fit(){const wr=document.querySelector('.stagewrap').getBoundingClientRect();const dk=document.querySelector('.dock');if(dk)document.documentElement.style.setProperty('--dockh',Math.ceil(dk.getBoundingClientRect().height)+'px');const ww=Math.floor(wr.width)-6,wh=Math.floor(wr.height)-6;const w=Math.max(200,Math.min(ww,Math.floor(wh*W/400)));const h=Math.max(Math.floor(w*400/W),Math.min(wh,Math.floor(w*620/W)));setView(h*W/w);cv.style.width=w+'px';cv.style.height=h+'px';const d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+function fit(){const wr=document.querySelector('.stagewrap').getBoundingClientRect();const dk=document.querySelector('.dock');if(dk)document.documentElement.style.setProperty('--dockh',Math.ceil(dk.getBoundingClientRect().height)+'px');const ww=Math.floor(wr.width)-6;const mn=document.querySelector('main'),px=fit.px||0;let wh=Math.floor(wr.height)-6+px;let w=Math.max(200,Math.min(ww,Math.floor(wh*W/400)));let h=Math.max(Math.floor(w*400/W),Math.min(wh,Math.floor(w*520/W)));const xt=Math.max(0,Math.min(36,wh-h));if(Math.abs(xt-px)>2){fit.px=xt;document.documentElement.style.setProperty('--xtra',xt+'px')}setView(h*W/w);cv.style.width=w+'px';cv.style.height=h+'px';const d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
 new ResizeObserver(fit).observe(document.querySelector('.stagewrap'));
 // ===== input =====
 function lp(ev){const r=cv.getBoundingClientRect();return[(ev.clientX-r.left)*W/r.width,(ev.clientY-r.top)*H/r.height]}
