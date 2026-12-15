@@ -1295,7 +1295,7 @@ const fbName=()=>(FB.name||meta.nick||'').slice(0,12)||('선수'+(FB.user?FB.use
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function fbInit(){const C=window.FB_CONFIG;if(!C||!C.apiKey||!C.projectId)return;FB.on=true;
  try{const g='https://www.gstatic.com/firebasejs/'+FBV+'/';const [a,au,fs]=await Promise.all([import(g+'firebase-app.js'),import(g+'firebase-auth.js'),import(g+'firebase-firestore.js')]);
-  FB.m=Object.assign({},au,fs);const app=a.initializeApp(C);FB.auth=au.getAuth(app);FB.db=fs.getFirestore(app);
+  FB.m=Object.assign({},au,fs);const app=a.initializeApp(C);FB.auth=au.getAuth(app);FB.db=C.databaseId===null?fs.getFirestore(app):fs.getFirestore(app,C.databaseId||'default');
   try{await au.getRedirectResult(FB.auth)}catch(e){fbErr(e)}
   au.onAuthStateChanged(FB.auth,u=>{FB.user=u;if(u){FB.ready=true;fbPull()}else au.signInAnonymously(FB.auth).catch(fbErr);fbRefresh()});
  }catch(e){FB.err='서버에 연결하지 못했어요. 기록은 이 기기에 저장돼요.';console.warn('fb',e);fbRefresh()}}
