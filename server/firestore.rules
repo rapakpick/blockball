@@ -1,0 +1,63 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isMe(uid) { return signedIn() && request.auth.uid == uid; }
+    function okName(n) { return n is string && n.size() > 0 && n.size() <= 16; }
+
+    // 내 저장: 나만 읽고 쓰기
+    match /users/{uid} {
+      allow read, delete: if isMe(uid);
+      allow create, update: if isMe(uid)
+        && request.resource.data.keys().hasOnly(['meta', 'cards', 'name', 'updatedAt'])
+        && request.resource.data.meta is string && request.resource.data.meta.size() < 200000
+        && request.resource.data.cards is string && request.resource.data.cards.size() < 50000
+        && okName(request.resource.data.name)
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    // 판 시작 기록: 판을 시작한 서버 시각 (순위 등록 시간 검사용)
+    match /run/{uid} {
+      allow read: if isMe(uid);
+      allow create, update: if isMe(uid)
+        && request.resource.data.keys().hasOnly(['at', 'mode'])
+        && request.resource.data.at == request.time
+        && request.resource.data.mode is int
+        && request.resource.data.mode >= 0 && request.resource.data.mode <= 3;
+    }
+
+    // 순위: 누구나 보기, 내 칸만 쓰기
+    match /lb/{board}/e/{uid} {
+      allow read: if true;
+
+      function run() { return get(/databases/$(database)/documents/run/$(uid)).data; }
+      function okScore(d) {
+        return d.keys().hasOnly(['name', 'inn', 'mode', 'at'])
+          && okName(d.name)
+          && d.inn is int && d.inn >= 1 && d.inn <= 80
+          && d.mode is int && board.matches('.*-m' + string(d.mode) + '$')
+          && d.at == request.time
+          && exists(/databases/$(database)/documents/run/$(uid))
+          && run().mode == d.mode
+          // 웨이브 하나는 2배속으로도 12초 걸려요. 넉넉히 웨이브당 10초 이상 지나야 등록
+          && request.time >= run().at + duration.value(d.inn * 10, 's');
+      }
+
+      allow create: if isMe(uid) && okScore(request.resource.data);
+      allow update: if isMe(uid) && (
+        // 점수 올리기: 전보다 높을 때만
+        (okScore(request.resource.data) && request.resource.data.inn > resource.data.inn)
+        // 이름만 바꾸기
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name'])
+            && okName(request.resource.data.name))
+      );
+      allow delete: if false;
+    }
+
+    // 나머지는 전부 막기
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}

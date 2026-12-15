@@ -901,8 +901,8 @@ function fresh(){const bo=[0,1,2];for(let k=2;k>0;k--){const j=Math.floor(Math.r
  mis:[0,1,2],misNext:3,misDone:0,sk:{to:0,th:0,ra:0},raT:0,rushT:0,rushK:0,frzT:10,aim:null,boss:null,shop:{o:[],rr:0},cause:'',stopT:0,pick:null,bst:{atk:0,spd:0,crit:0,coin:0,luck:0}}}
 S=fresh();
 const STN=e=>e.stun>0&&!(BOSSY(e)&&e.si>0);
-const TUNE={rk:.85,cs2:1.15,cs4:1.5,cs6:2,b10:.48,mid:1.012,bm:.3,bhp:{golem:1,bat:.95,giant:1,dragon:1.1},drg:.72,drk:.12,midAdd:.034,late:1.03,syO:1.25,syC:.9,batV:3.0,batN:.85,batS:1,cv:1.5,ea:1.012,wk:2.2,rs:.45,m4b:1.7,bsi:3,bsm:1.2,b10h:.38,m6r:1.2,rsg:.5,cvb:1.75,sr:100,srb:150,m6d:2,m1d:1.5,lp:.5,bout:1.6,mup:.3};
-function H0(i){const m=MODES[S.mode||0];return m.hp*19.5*Math.pow(m.gr,i-1)*(i>20?Math.pow(TUNE.late,i-20):1)*Math.pow(S.mode>=2?1.012:TUNE.ea,Math.min(i,14)-1)*(i>10?Math.pow(m.mid?m.mid+TUNE.midAdd:TUNE.mid,Math.min(i,20)-10):1)}
+const TUNE={rk:.85,cs2:1.15,cs4:1.5,cs6:2,b10:.48,mid:1.012,bm:.3,bhp:{golem:1,bat:.95,giant:1,dragon:1.3},drg:.5,drk:.12,midAdd:.034,late:1.045,l30:1.11,syO:1.25,syC:.9,batV:3.0,batN:.85,batS:1,cv:1.5,ea:1.012,wk:2.2,rs:.45,m4b:1.7,bsi:3,bsm:1.2,b10h:.38,m6r:1.2,rsg:.5,cvb:1.75,sr:100,srb:150,m6d:2,m1d:1.5,lp:.5,bout:1.6,mup:.3};
+function H0(i){const m=MODES[S.mode||0];return m.hp*19.5*Math.pow(m.gr,i-1)*(i>20?Math.pow(TUNE.late,i-20):1)*(i>30?Math.pow(TUNE.l30,i-30):1)*Math.pow(S.mode>=2?1.012:TUNE.ea,Math.min(i,14)-1)*(i>10?Math.pow(m.mid?m.mid+TUNE.midAdd:TUNE.mid,Math.min(i,20)-10):1)}
 function armorOf(i){return 3+i*.75}
 function cost(){return Math.round((20+Math.floor(S.summ*1.5))*(1-rv('cheap')))}
 function bankCap(){return 40+rv('bank')}
@@ -1241,7 +1241,7 @@ function giftMyth(){S.gift=1;let bestR=null,bm=99;REC.filter(r=>typeof mOpen!=='
  const used=new Set();const need=[];bestR.need.forEach(opts=>{const k=S.slots.findIndex((s,j)=>s&&!used.has(j)&&opts.includes(s.id));if(k<0)need.push(opts[0]);else used.add(k)});
  need.forEach(id=>{let k=S.slots.findIndex((s,j)=>!s);if(k<0){let lo=9;S.slots.forEach((s,j)=>{if(s&&!used.has(j)&&UI[s.id].g<lo){lo=UI[s.id].g;k=j}})}if(k>=0){S.slots[k]=mk(id);used.add(k);S.slots[k].inT=.3;mfx.push({k:'pillar',x:SL[k][0],y:SL[k][1],c:GC[UI[id].g],t:1,max:1,dl:.1})}});
  bigFlash('신화 재료 선물!');toast(UI[bestR.id].n+' 재료가 모였어요. 아래 신화 버튼!');snd('hero');vib([40,30,80]);const ks=recipe(bestR);if(ks)hil={ks,t:5}}
-function start(){tq.length=0;if(typeof trBuild==='function')trBuild();checkDaily();hil=null;meta.mode=Math.min(meta.mode,meta.clear);S=fresh();zones=[];rings=[];beams=[];mfx=[];plan_cache={};S.on=true;sel=-1;tab='u';sheet=false;$('ov').hidden=true;startInning();ui()}
+function start(){tq.length=0;if(typeof trBuild==='function')trBuild();checkDaily();hil=null;meta.mode=Math.min(meta.mode,meta.clear);S=fresh();zones=[];rings=[];beams=[];mfx=[];plan_cache={};S.on=true;sel=-1;tab='u';if(typeof fbRun==='function')fbRun(S.mode);sheet=false;$('ov').hidden=true;startInning();ui()}
 const OL='#15171d',SK='#e8c39b',JS='#1f57c9',GLV='#9a5a2c',WH='#ffffff',NV='#0d2f86',HR='#2a2420';
 const SZ=[29,31,33,36,39];
 function R(c,x,y,w,h,r,f){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=f;c.fill();c.stroke()}
@@ -2052,6 +2052,7 @@ async function fbPull(){const M=FB.m;if(!M||!FB.user)return;try{const r=await M.
   fbPush(true);if(!S.on)renderLobby()}catch(e){console.warn('fb pull',e)}}
 function fbSave(){if(!FB.ready)return;clearTimeout(FB.pushT);FB.pushT=setTimeout(()=>fbPush(),2500)}
 async function fbPush(now){const M=FB.m;if(!M||!FB.user)return;try{await M.setDoc(M.doc(FB.db,'users',FB.user.uid),{meta:JSON.stringify(meta),cards:JSON.stringify(cards),name:fbName(),updatedAt:M.serverTimestamp()})}catch(e){console.warn('fb push',e)}}
+async function fbRun(md){const M=FB.m;if(!M||!FB.user)return;try{await M.setDoc(M.doc(FB.db,'run',FB.user.uid),{at:M.serverTimestamp(),mode:md|0})}catch(e){console.warn('fb run',e)}}
 async function fbEnd(sc,md){const M=FB.m;if(!M||!FB.user||!(sc>0))return;const inn=Math.min(80,Math.floor(sc));
  for(const p of ['d','w']){try{const ref=M.doc(FB.db,'lb',lbKey(p,md),'e',FB.user.uid);const r=await M.getDoc(ref);if(r.exists()&&(r.data().inn||0)>=inn)continue;
   await M.setDoc(ref,{name:fbName(),inn,mode:md,at:M.serverTimestamp()})}catch(e){console.warn('fb lb',e)}}
