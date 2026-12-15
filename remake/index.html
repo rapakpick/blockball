@@ -1086,7 +1086,7 @@ function pedestal(c,x,y,sz,g,t){const py=y+sz*.55;c.save();
  c.restore()}
 // class illustrations for grades 0-3 (mythics keep their own look until their art arrives)
 const HART={},HARTF={I:'warrior',O:'archer',P:'mage',C:'caster',N:'ninja',S:'priest'},HOL=['#ffffff','#4cc0ff','#c08bff','#ffc93d'],HARC=new Map();
-const MART={},MARTF=['m1','m2','m3','m4','m5','m6','m7','m8'];MARTF.forEach(id=>{const im=new Image();im.onload=()=>{MART[id]=im;HARC.clear();if(typeof paintMinis==='function')try{paintMinis(document)}catch(e){}};im.src='art/myth_'+id+'.webp'});
+const MART={},MARTF=['m1','m2','m3','m4','m5','m6','m7','m8','m9'];MARTF.forEach(id=>{const im=new Image();im.onload=()=>{MART[id]=im;HARC.clear();if(typeof paintMinis==='function')try{paintMinis(document)}catch(e){}};im.src='art/myth_'+id+'.webp'});
 Object.keys(HARTF).forEach(r=>{const im=new Image();im.onload=()=>{HART[r]=im;HARC.clear();if(typeof paintMinis==='function'&&typeof document!=='undefined')try{paintMinis(document)}catch(e){}};im.src='art/class_'+HARTF[r]+'.webp'});
 function hartC(r,g,hp){const key=r+g+'|'+hp;let cv=HARC.get(key);if(cv)return cv;const im=g>=4?MART[r]:HART[r];let w=im.width,h=im.height,src=im;
  while(h>hp*2){const t=mkC(1);w=Math.max(1,Math.round(w/2));h=Math.max(1,Math.round(h/2));t.width=w;t.height=h;const tc=t.getContext('2d');tc.imageSmoothingQuality='high';tc.drawImage(src,0,0,w,h);src=t}
