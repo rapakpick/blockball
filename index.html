@@ -332,6 +332,7 @@ body.pz #sks,body.pz .sks,body.pz #myth{filter:brightness(.55);pointer-events:no
 .mkr{margin:8px 0 0;font-size:12px;color:rgba(255,255,255,.6);font-weight:700;letter-spacing:.5px}
 .gnud{display:flex;flex-direction:column;gap:6px;align-items:center;margin:10px auto 2px;max-width:320px;background:rgba(255,255,255,.1);border:1.5px solid #ffd23d;border-radius:14px;padding:10px 12px}.gnud span{font-size:12.5px;color:#cfe0ff}.gnud button{border:0;border-radius:12px;padding:8px 18px;background:#fff;color:#1a2a55;font-weight:800}
 @media (prefers-reduced-motion:reduce){.gbig:active{transform:none}}
+main{height:var(--vh,100dvh)}#toast{font-size:15px}
 </style>
 </head>
 <body>
@@ -632,7 +633,7 @@ function burst(p,c,n){for(let k=0;k<n;k++){const a=rnd()*6.283,v=40+rnd()*130;fx
 function pop(p,txt,col,big){let x=p[0]+(rnd()-.5)*26,y=p[1];for(let k=0;k<4;k++){if(pops.some(q=>q.t>.55&&Math.abs(q.x-x)<26&&Math.abs(q.y-y)<15))y-=16;else break}x=Math.max(22,Math.min(338,x));pops.push({x,y,txt,col:col||'#fff',t:.9,big})}
 function snd(k){const P={sum:[,,520,.01,.04,.08,1,1.6],rare:[,,700,.01,.08,.2,1,1.8,,,200,.05],hero:[1.2,,300,.02,.2,.4,1,1.5,,,400,.08,.1],merge:[,,420,.01,.06,.16,2,1.3,,,300,.05],hit:[.4,.1,180,,.01,.03,4,2],coin:[.6,,1400,,.02,.08,1,1.6,,,500,.04],bad:[,,140,.02,.1,.25,3,1.4,-2],skill:[1.1,,200,.03,.2,.35,4,2,,,,,,.3],boss:[1.3,,90,.05,.4,.6,1,1.2,,,-40,.1],click:[.5,,900,,.01,.02,1,2],tick:[.5,,600,.01,.12,.5,1,1.2,,,120,.12,.08]};
  if(P[k]){try{zzfx(...P[k])}catch(e){}}}
-let tq=[],lastT='',lastTT=-9;function toast(t,force){if(t===lastT&&T-lastTT<3&&!force)return;lastT=t;lastTT=T;if(cardQ||S.pick||sheet||S.koT>0||S.mkoT>0||toastT>.12||(S.flPri&&T-(S.flT||-9)<2)||(S.coach>=0&&S.coachT<3.5&&!force)){if(!tq.includes(t)){tq.push(t);if(tq.length>5)tq.shift()}return}const e=$('toast');e.textContent=t;e.classList.toggle('meta',!S.on);e.classList.add('on');toastT=2}
+let tq=[],lastT='',lastTT=-9;function toast(t,force){if(t===lastT&&T-lastTT<3&&!force)return;lastT=t;lastTT=T;if(cardQ||S.pick||(sheet&&!force)||S.koT>0||S.mkoT>0||toastT>.12||(S.flPri&&T-(S.flT||-9)<2)||(S.on&&S.coach>=0&&S.coachT<3.5&&!force)){if(!tq.includes(t)){tq.push(t);if(tq.length>5)tq.shift()}return}const e=$('toast');e.textContent=t;e.classList.toggle('meta',!S.on);e.classList.add('on');toastT=2}
 function toastTick(){if(S.on&&!cardQ&&!S.pick&&!sheet&&!(S.koT>0)&&!(S.mkoT>0)&&toastT<=.12&&tq.length&&!(S.flPri&&T-(S.flT||-9)<2)&&!(S.coach>=0&&S.coachT<3.5)){const t=tq.shift();const e=$('toast');e.textContent=t;e.classList.remove('meta');e.classList.add('on');toastT=1.9}}
 function flashOnce(id,t){if(!S.fl)S.fl={};if(!S.flR)S.flR={};const first=!S.flR[id]||(S.boss&&S.flR[id]!==S.inn&&!S.flB);if(!first||T-(S.flT||-9)<4||S.koT>0){S.fl[id]=S.inn;return}S.fl[id]=S.inn;S.flR[id]=S.inn;if(S.boss)S.flB=1;S.flT=T;bigFlash(t)}
 function bigFlash(t,pri){if(!pri&&S.flPri&&T-(S.flT||-9)<1.6){pops.push({x:180,y:CY-40,txt:t.replace(/[!\n]/g,' ').trim(),col:'#ffe066',t:.9,big:true,sk:1});return}S.flPri=!!pri;S.flT=T;const f=$('flash');f.textContent=t;f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
@@ -659,7 +660,7 @@ function gamble(i){const s=S.slots[i];if(!s)return;const u=UI[s.id];if(u.g<1||u.
  if(rnd()<p){const nid=pick(poolFor(u.g+1));S.slots[i]=mk(nid);S.gW++;toast('도박 성공!');announce(i,nid,'도박 '+Math.round(p*100)+'% 성공')}
  else{S.slots[i]=null;burst(SL[i],'#ffffff',20);toast('꽝... 영웅이 사라졌어요');snd('bad');sel=-1}ui()}
 function luck(n){if(!S.on)return;if(S.ball<n){toast('행운볼이 모자라요');return}if(!freeSlots().length){toast('빈자리가 없어요');return}
- if(S.lk)return;S.ball-=n;const ok=rnd()<(n===1?.4:.35),id=ok?pick(poolFor(n===1?2:3)):0;S.lk=1;toast('두근두근…');snd('tick');ui();setTimeout(()=>{S.lk=0;if(!S.on)return;if(ok){if(!freeSlots().length){S.ball+=n;toast('빈자리가 없어서 행운볼을 돌려받았어요');ui();return}const i=placeNew(id);sel=i;S.gW++;announce(i,id,'행운 뽑기 '+(n===1?40:35)+'%')}else{toast('꽝! 다음엔 될 거예요');snd('bad')}ui()},700)}
+ if(S.lk)return;if(sheet){sheet=false;$('sheet').hidden=true}S.ball-=n;const g=S,ok=rnd()<(n===1?.4:.35),id=ok?pick(poolFor(n===1?2:3)):0;S.lk=1;toast('두근두근…',1);snd('tick');ui();setTimeout(()=>{g.lk=0;if(!g.on||S!==g)return;if(ok){if(!freeSlots().length){S.ball+=n;toast('빈자리가 없어서 행운볼을 돌려받았어요');ui();return}const i=placeNew(id);sel=i;S.gW++;announce(i,id,'행운 뽑기 '+(n===1?40:35)+'%')}else{toast('꽝! 다음엔 될 거예요');snd('bad')}ui()},700)}
 function upgrade(r){const c=upCost(r);if(S.coin<c){toast('코인이 모자라요');snd('bad');return}S.coin-=c;S.up[r]++;S.upN++;snd('merge');toast(ROLE[r]+' 강화 '+S.up[r]+'단계');ui()}
 function upScout(){if(S.scout>=5)return;const c=scoutCost();if(S.coin<c){toast('코인이 모자라요');snd('bad');return}S.coin-=c;S.scout++;S.upN++;snd('merge');toast('스카우트 '+S.scout+'단계');ui()}
 function branch(i,k){const s=S.slots[i];if(!s||s.br)return;const u=UI[s.id];if(u.g<1)return;const c=brCost(u.g);if(S.coin<c){toast('코인이 모자라요');snd('bad');return}
@@ -872,7 +873,7 @@ function giftMyth(){S.gift=1;let bestR=null,bm=99;REC.forEach(r=>{const used=new
  const used=new Set();const need=[];bestR.need.forEach(opts=>{const k=S.slots.findIndex((s,j)=>s&&!used.has(j)&&opts.includes(s.id));if(k<0)need.push(opts[0]);else used.add(k)});
  need.forEach(id=>{let k=S.slots.findIndex((s,j)=>!s);if(k<0){let lo=9;S.slots.forEach((s,j)=>{if(s&&!used.has(j)&&UI[s.id].g<lo){lo=UI[s.id].g;k=j}})}if(k>=0){S.slots[k]=mk(id);used.add(k);S.slots[k].inT=.3;mfx.push({k:'pillar',x:SL[k][0],y:SL[k][1],c:GC[UI[id].g],t:1,max:1,dl:.1})}});
  bigFlash('신화 재료 선물!');toast(UI[bestR.id].n+' 재료가 모였어요. 아래 신화 버튼!');snd('hero');vib([40,30,80]);const ks=recipe(bestR);if(ks)hil={ks,t:5}}
-function start(){checkDaily();hil=null;meta.mode=Math.min(meta.mode,meta.clear);S=fresh();zones=[];rings=[];beams=[];mfx=[];plan_cache={};S.on=true;sel=-1;tab='u';sheet=false;$('ov').hidden=true;startInning();ui()}
+function start(){tq.length=0;checkDaily();hil=null;meta.mode=Math.min(meta.mode,meta.clear);S=fresh();zones=[];rings=[];beams=[];mfx=[];plan_cache={};S.on=true;sel=-1;tab='u';sheet=false;$('ov').hidden=true;startInning();ui()}
 const OL='#15171d',SK='#e8c39b',JS='#1f57c9',GLV='#9a5a2c',WH='#ffffff',NV='#0d2f86',HR='#2a2420';
 const SZ=[29,31,33,36,39];
 function R(c,x,y,w,h,r,f){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=f;c.fill();c.stroke()}
@@ -1372,7 +1373,7 @@ async function fbGoogle(){const M=FB.m;if(!M||!FB.user)return;if(inApp()){FB.err
   else if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment'){try{await M.linkWithRedirect(FB.user,pv)}catch(e3){fbErr(e3)}}
   else if(c!=='auth/popup-closed-by-user'&&c!=='auth/cancelled-popup-request')fbErr(e)}
  fbRefresh()}
-async function fbOut(){const M=FB.m;if(!M)return;try{await M.signOut(FB.auth)}catch(e){}FB.name='';fbRefresh()}
+async function fbOut(){const M=FB.m;if(!M)return;authMem('');try{await M.signOut(FB.auth)}catch(e){}FB.name='';fbRefresh()}
 function fbHTML(){if(!window.FB_CONFIG)return '';
  let h='<div class="fbx"><h3>온라인 순위</h3>';
  if(!FB.ready)h+='<p class="lus">'+(FB.err||'서버에 연결하는 중…')+'</p>';
@@ -1393,13 +1394,14 @@ $('lineup').addEventListener('click',ev=>{const box=ev.target.closest('.fbx');if
 let gateOn=false,gateT=0;
 function gateDraw(){const c=$('gcv');if(!c||!gateOn)return;const x=c.getContext('2d'),tt=performance.now()/1000;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,720,320);
  [['p4',62,.18,.66],['m3',78,.5,.56],['c4',62,.82,.66]].forEach(([id,sz,px,py],k)=>{try{drawUnit(x,720*px,320*py+Math.sin(tt*3+k)*5,sz*2.1,id,tt+k,false,0)}catch(e){}});requestAnimationFrame(gateDraw)}
-function gateOpen(){if(!window.FB_CONFIG||isG())return;gateOn=true;$('gate').hidden=false;$('gIn').hidden=!inApp();gateSync();requestAnimationFrame(gateDraw);
+const authMem=v=>{try{if(v!==undefined)localStorage.setItem('bb4_auth',v);return localStorage.getItem('bb4_auth')||''}catch(e){return ''}};
+function gateOpen(){if(!window.FB_CONFIG||isG())return;const am=authMem();if(am==='g'||am==='guest-'+dkey())return;gateOn=true;$('gate').hidden=false;$('gIn').hidden=!inApp();gateSync();requestAnimationFrame(gateDraw);
  gateT=setTimeout(()=>{if(gateOn&&!FB.ready){$('gst').textContent='서버 연결이 늦어요. 게스트로 먼저 시작해도 기록은 이 기기에 남아요.'}},8000)}
-function gateClose(msg){if(!gateOn)return;gateOn=false;clearTimeout(gateT);$('gate').hidden=true;if(msg)setTimeout(()=>toast(msg),200)}
-function gateSync(){if(!gateOn)return;if(isG()){gateClose('구글 계정으로 들어왔어요');return}
+function gateClose(msg){if(!gateOn)return;gateOn=false;clearTimeout(gateT);$('gate').hidden=true;if(msg)setTimeout(()=>toast(msg,1),200)}
+function gateSync(){if(isG()&&authMem()!=='g')authMem('g');if(!gateOn)return;if(isG()){gateClose('구글 계정으로 들어왔어요');return}
  $('gG').disabled=!FB.ready&&!inApp();$('gst').textContent=FB.err||(FB.ready?'':'서버에 연결하는 중…')}
 $('gG').onclick=async()=>{unlockAudio();snd('click');if(inApp()){$('gIn').hidden=false;$('gst').textContent='크롬이나 사파리에서 열면 구글로 시작할 수 있어요';return}if(!FB.ready)return;$('gst').textContent='구글 로그인 창을 여는 중…';await fbGoogle();if(isG())gateClose('구글 계정으로 들어왔어요');else gateSync()};
-$('gGuest').onclick=()=>{unlockAudio();snd('click');gateClose('게스트로 시작해요 · 기록 탭에서 언제든 구글로 저장할 수 있어요')};
+$('gGuest').onclick=()=>{unlockAudio();snd('click');authMem('guest-'+dkey());gateClose('게스트로 시작해요 · 기록 탭에서 언제든 구글로 저장할 수 있어요')};
 $('gCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname);toast('주소를 복사했어요')}catch(e){toast('주소: '+location.host+location.pathname)}};
 document.addEventListener('click',async ev=>{const b=ev.target.closest&&ev.target.closest('#gnudb');if(!b)return;unlockAudio();snd('click');const sp=document.querySelector('.gnud span');if(inApp()){if(sp)sp.textContent='카카오톡·인스타 안에서는 구글 로그인이 막혀요. 크롬이나 사파리로 열어 주세요.';return}await fbGoogle();if(isG()){toast('구글 계정에 저장했어요');const g=document.querySelector('.gnud');if(g)g.remove()}else if(sp&&FB.err)sp.textContent=FB.err});
 function gnudHTML(){if(!window.FB_CONFIG||!FB.ready||isG()||meta.gNudge)return '';meta.gNudge=1;save();return '<div class="gnud"><b>기록을 지키려면 구글로 저장해요</b><span>게스트 기록은 기기를 바꾸면 사라질 수 있어요</span><button id="gnudb">구글로 저장</button></div>'}
@@ -1408,6 +1410,7 @@ document.querySelectorAll('.dock [data-tab]').forEach(b=>b.insertAdjacentHTML('a
 window.claude?.hot?.snapshot?.(()=>({best}));
 window.__bb={bossOf,BUILDS,BOSS,SYN,interest,calcSyn,useSkill,doSkill,SKD,sy,cost,freeSlots,get cardQ(){return cardQ},BG,bgmLevels,bgmToggle,get bgmOn(){return bgmOn},end,pos,drawUnit,openPick,PKI,choosePick,showIng,get hil(){return hil},PK,get SL(){return SL},get H(){return H},get sheet(){return sheet},get S(){return S},set S(v){S=v},step,summon,merge,moveUnit,upgrade,upScout,branch,myth,start,recipe,cast,SKL,meta,MODES,openBox,bank,get zones(){return zones},REC,UI,U,mk,buy,luck,gamble,sell,canMerge,plan,H0,get sel(){return sel},set sel(v){sel=v},set tab(v){tab=v;ui()},ui,showMeta,makeCard,showCard,checkDaily,today,SPC,giftMyth,get mfx(){return mfx},setSpc(i){spcOv=i},TUNE,set first(v){}};
 fit();checkDaily();if(!meta.games)meta.mode=0;showMeta('블록볼 수비대','');ui();requestAnimationFrame(loop);gateOpen();
+{let vt=0;const vfit=()=>{const h=window.visualViewport?visualViewport.height:innerHeight;document.documentElement.style.setProperty('--vh',Math.round(h)+'px');requestAnimationFrame(fit)},vq=()=>{clearTimeout(vt);vt=setTimeout(vfit,120)};addEventListener('resize',vq);addEventListener('orientationchange',vq);if(window.visualViewport)visualViewport.addEventListener('resize',vq);document.addEventListener('visibilitychange',vq);vfit();setTimeout(vfit,500);setTimeout(vfit,1500)}
 
 }
 </script>
