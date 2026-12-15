@@ -352,7 +352,7 @@ body{background:radial-gradient(1.2px 1.2px at 12% 18%,rgba(255,255,255,.7),tran
 .sks button{box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.35),0 3px 0 #120c38,0 0 10px rgba(150,100,255,.35)}
 #toast.meta{top:calc(env(safe-area-inset-top) + 96px);bottom:auto}
 
-.lur div{position:relative}.lur i.lv{position:absolute;top:1px;right:2px;font-style:normal;font-size:9px;line-height:1;padding:2px 3px;border-radius:6px;background:rgba(10,6,40,.8);color:#ffe066}.lur em{min-height:0}#ov.bgl h3.mdh{display:inline-block;background:rgba(14,8,48,.82);padding:3px 12px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,20,.5);position:relative;z-index:1}#ov.bgl h3 small{white-space:nowrap}.mks{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0 4px}.sns{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;background:rgba(20,10,60,.85);border:1.5px solid rgba(255,255,255,.25);color:#fff;font-size:12px;font-weight:800;text-decoration:none}.sns svg{width:15px;height:15px}.sns.ig{border-color:#ff5fa2;color:#ffd1e6}.sns.yt{border-color:#ff4d4d;color:#ffd6d6}.sns.yt svg{color:#ff3b3b}.sns[hidden]{display:none}</style>
+.lur div{position:relative}.lur i.lv{position:absolute;top:1px;right:2px;font-style:normal;font-size:9px;line-height:1;padding:2px 3px;border-radius:6px;background:rgba(10,6,40,.8);color:#ffe066}.lur em{min-height:0}#ov.bgl h3.mdh{display:inline-block;background:rgba(14,8,48,.82);padding:3px 12px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,20,.5);position:relative;z-index:1}#ov.bgl h3 small{white-space:nowrap}.mks{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0 4px}.sns{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;background:rgba(20,10,60,.85);border:1.5px solid rgba(255,255,255,.25);color:#fff;font-size:12px;font-weight:800;text-decoration:none}.sns svg{width:15px;height:15px}.sns.ig{border-color:#ff5fa2;color:#ffd1e6}.sns.yt{border-color:#ff4d4d;color:#ffd6d6}.sns.yt svg{color:#ff3b3b}.sns[hidden]{display:none}#ov.bgl #lhero{aspect-ratio:72/25}#ov.bgl #ovt{margin-top:2px}#ov.bgl h3.mdh{margin-top:0}#ov.bgl #start{margin-top:0}#ov.bgl .mks{margin:4px 0 0}</style>
 </head>
 <body>
 <main>
@@ -375,7 +375,7 @@ body{background:radial-gradient(1.2px 1.2px at 12% 18%,rgba(255,255,255,.7),tran
   <div id="lmain">
    <h2 id="ovt">블록볼 수비대</h2>
    <p class="ltag" id="ltag">운빨 판타지 디펜스 · 성을 지켜라</p>
-   <canvas id="lhero" width="720" height="300" aria-hidden="true"></canvas>
+   <canvas id="lhero" width="720" height="250" aria-hidden="true"></canvas>
    <p id="ovs"></p>
    <div id="card" hidden></div>
    <div id="lineup"></div>
@@ -1086,7 +1086,7 @@ function pedestal(c,x,y,sz,g,t){const py=y+sz*.55;c.save();
  c.restore()}
 // class illustrations for grades 0-3 (mythics keep their own look until their art arrives)
 const HART={},HARTF={I:'warrior',O:'archer',P:'mage',C:'caster',N:'ninja',S:'priest'},HOL=['#ffffff','#4cc0ff','#c08bff','#ffc93d'],HARC=new Map();
-const MART={},MARTF=['m1','m2','m3','m4','m5','m6','m7','m8','m9'];MARTF.forEach(id=>{const im=new Image();im.onload=()=>{MART[id]=im;HARC.clear();if(typeof paintMinis==='function')try{paintMinis(document)}catch(e){}};im.src='art/myth_'+id+'.webp'});
+const MART={},MARTF=['m1','m2','m3','m4','m5','m6','m7','m8','m9','m10'];MARTF.forEach(id=>{const im=new Image();im.onload=()=>{MART[id]=im;HARC.clear();if(typeof paintMinis==='function')try{paintMinis(document)}catch(e){}};im.src='art/myth_'+id+'.webp'});
 Object.keys(HARTF).forEach(r=>{const im=new Image();im.onload=()=>{HART[r]=im;HARC.clear();if(typeof paintMinis==='function'&&typeof document!=='undefined')try{paintMinis(document)}catch(e){}};im.src='art/class_'+HARTF[r]+'.webp'});
 function hartC(r,g,hp){const key=r+g+'|'+hp;let cv=HARC.get(key);if(cv)return cv;const im=g>=4?MART[r]:HART[r];let w=im.width,h=im.height,src=im;
  while(h>hp*2){const t=mkC(1);w=Math.max(1,Math.round(w/2));h=Math.max(1,Math.round(h/2));t.width=w;t.height=h;const tc=t.getContext('2d');tc.imageSmoothingQuality='high';tc.drawImage(src,0,0,w,h);src=t}
