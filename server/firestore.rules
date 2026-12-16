@@ -64,6 +64,22 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // 관리자 칸: 관리자 계정만 읽기. 콘솔에는 ADMIN_EMAIL 자리에 운영자 구글 이메일을 넣어서 붙여요(공개 저장소에는 안 적어요).
+    function isAdmin() { return signedIn() && request.auth.token.email == 'ADMIN_EMAIL' && request.auth.token.email_verified == true; }
+    match /adm/{d} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+    // 하루 끝난 판 수: 누구나 1씩만 올리기, 읽기는 관리자만
+    match /stat/{day} {
+      allow read: if isAdmin();
+      allow create: if signedIn() && day.matches('d[0-9]{8}')
+        && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == 1;
+      allow update: if signedIn() && day.matches('d[0-9]{8}')
+        && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == resource.data.n + 1;
+      allow delete: if false;
+    }
+
     // 나머지는 전부 막기
     match /{path=**} {
       allow read, write: if false;
