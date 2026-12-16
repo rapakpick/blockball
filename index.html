@@ -262,7 +262,7 @@ body.picking .dock,body.picking .res .sks,body.picking .ctl{pointer-events:none;
 .fbx{margin-bottom:6px}.fbacc,.fbnm{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0;font-size:13px;color:var(--soft)}.fbacc span{flex:1;min-width:150px}
 .fbx button{border:0;border-radius:10px;padding:8px 12px;font:700 13px/1 inherit;cursor:pointer}.fbg{background:#fff;color:#1d2232}.fbs{background:rgba(255,255,255,.14);color:#fff}
 .fbnm input{flex:1;min-width:120px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:#fff;font-size:14px}
-.fberr{font-size:12px;color:#ffd166;margin:4px 0}.fbtab{display:flex;gap:6px;margin:8px 0 4px}.fbtab button{flex:1;background:rgba(255,255,255,.1);color:#e0e5ef}.fbtab button.on{background:#ffd166;color:#1d2232}
+.fberr{font-size:12px;color:#ffd166;margin:4px 0}.fbtab{display:flex;gap:6px;margin:8px 0 4px}.fbtab.one{align-items:baseline;flex-wrap:wrap;column-gap:8px;row-gap:0}.fbtab.one b{white-space:nowrap}.fbtab.one small{font-size:12px;color:var(--soft)}.fbtab button{flex:1;background:rgba(255,255,255,.1);color:#e0e5ef}.fbtab button.on{background:#ffd166;color:#1d2232}
 .fbmd{display:flex;gap:4px;margin:4px 0}.fbmd button{flex:1;padding:6px 4px;font-size:12px;background:rgba(255,255,255,.08)}
 .rk tr.me td{background:rgba(255,209,102,.18)}
 #bossl{position:absolute;left:0;top:0;height:4px;border-radius:2px;box-shadow:0 0 6px rgba(255,255,255,.6);text-decoration:none}.gtrack{position:relative}
@@ -633,6 +633,7 @@ body.pz .hud .ctl{display:flex}
 .dock{grid-template-columns:1fr 1.75fr 1fr!important;grid-template-areas:"m s l" "m u l";align-items:stretch!important;gap:6px 8px}
 #myth{grid-area:m;align-self:stretch!important;border-radius:20px!important}#sum{grid-area:s}.dock .db[data-tab="s"]{grid-area:l;border-radius:20px}
 .dock .db[data-tab="g"]{grid-area:u;min-height:34px!important;flex-direction:row;gap:6px;font-size:16px;border-radius:12px}.dock .db[data-tab="g"] .gi{width:16px;height:16px}
+#ov:not(.hm) .ltop::after{content:'';position:absolute;left:0;right:0;top:100%;height:18px;background:linear-gradient(#212a3e,rgba(33,42,62,0));pointer-events:none}.fbme{display:flex;gap:6px;align-items:center;justify-content:space-between;margin:8px 0 2px;font-size:13px;color:var(--soft)}.fbme b{color:#fff}.rkline[hidden]{display:none}.rkline{display:block;margin:6px auto 0;padding:6px 12px;border-radius:12px;background:rgba(255,224,102,.14);color:#ffe066;font-weight:800;font-size:14px;max-width:330px;text-align:center}.rkyou{font-size:10px;padding:1px 5px;border-radius:6px;background:#ffe066;color:#3a2400;font-weight:800}.rknews{margin:4px 0;font-size:12px;color:#cfe3ff;display:flex;align-items:center;gap:6px}.rknews i{width:7px;height:7px;border-radius:50%;background:#7dff9a;box-shadow:0 0 6px #7dff9a;animation:rkp 1.4s infinite}.rknews.old{color:var(--soft)}@keyframes rkp{50%{opacity:.35}}.rkhint{font-size:12px;margin:4px 0}.rklive{margin:2px 0 4px}tr.rise td{animation:rkrise 1.6s ease-out}@keyframes rkrise{0%{background:rgba(255,224,102,.55)}100%{background:transparent}}
 .sks{display:none!important}#toast:not(.meta){z-index:25}.res{min-height:30px;align-items:center}#sum{min-height:76px!important;font-size:30px!important;letter-spacing:1px}#sum small,#sum #cost{font-size:15px!important}.dock .db[data-tab="g"]{min-height:40px!important;font-size:16px}#myth,.dock .db[data-tab="s"]{font-size:19px}@media (max-height:760px){#sum{min-height:60px!important;font-size:25px!important}.dock .db[data-tab="g"]{min-height:34px!important}}@media (max-height:620px){#sum{min-height:52px!important;font-size:22px!important}}
 #sum{background:linear-gradient(180deg,#ffe98a 0%,#ffd23d 50%,#f2b01e 100%)!important;color:#3a2400!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -4px 0 rgba(160,90,0,.25),0 4px 0 #a8630c,0 8px 18px rgba(10,13,20,.4)!important;border:2px solid #fff3c4}
 #sum:active{box-shadow:0 1px 0 #a8630c!important}#sum small{color:#6b4300!important}
@@ -2036,7 +2037,7 @@ var LBGK='';function lbgPos(cv){const ov=$('ov'),orc=ov.getBoundingClientRect(),
 const RIC={w:'<svg viewBox="0 0 20 20"><path d="M5 3h10v4a5 5 0 01-10 0z" fill="#ffd23d" stroke="#10131f" stroke-width="1.5"/><path d="M5 5H2.5a2.5 2.5 0 002.8 3M15 5h2.5a2.5 2.5 0 01-2.8 3" fill="none" stroke="#10131f" stroke-width="1.5"/><rect x="8" y="11.5" width="4" height="3" fill="#ffd23d" stroke="#10131f" stroke-width="1.3"/><rect x="5.5" y="14.5" width="9" height="3" rx="1" fill="#f0a72a" stroke="#10131f" stroke-width="1.3"/></svg>',k:'<svg viewBox="0 0 24 24"><path d="M5 8 3 3l5 3M19 8l2-5-5 3" fill="#ff8a8a" stroke="#10131f" stroke-width="1.4" stroke-linejoin="round"/><rect x="3.5" y="6" width="17" height="15" rx="6" fill="#ff5a5a" stroke="#10131f" stroke-width="1.6"/><circle cx="9" cy="12.5" r="2.4" fill="#fff"/><circle cx="15" cy="12.5" r="2.4" fill="#fff"/><circle cx="9.4" cy="12.9" r="1.1" fill="#10131f"/><circle cx="15.4" cy="12.9" r="1.1" fill="#10131f"/><path d="M9 17.5h6" stroke="#10131f" stroke-width="1.6" stroke-linecap="round"/></svg>',s:'<svg viewBox="0 0 20 20"><path d="M5 3h10l3 5-8 10L2 8z" fill="#b892ff" stroke="#10131f" stroke-width="1.5" stroke-linejoin="round"/><path d="M2 8h16M7 3l3 15 3-15" fill="none" stroke="#10131f" stroke-width="1"/></svg>',g:'<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#ffd23d" stroke="#10131f" stroke-width="1.6"/><circle cx="10" cy="10" r="4.6" fill="none" stroke="#b07a00" stroke-width="1.4"/></svg>'};
 function rsCell(ic,n,p,l){return '<div><i>'+RIC[ic]+'</i><b data-n="'+n+'" data-p="'+p+'">'+p+'0</b><span>'+l+'</span></div>'}
 function rsCount(){const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;document.querySelectorAll('#ovs .rst b[data-n]').forEach((b,k)=>{const n=+b.dataset.n||0,p=b.dataset.p;if(rm||!n){b.textContent=p+n.toLocaleString();return}const t0=performance.now()+220+k*130,du=700;const f=t=>{if(!b.isConnected)return;const x=Math.min(1,Math.max(0,(t-t0)/du));b.textContent=p+Math.round(n*(1-Math.pow(1-x,3))).toLocaleString();if(x<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
-function showOver(nb,sc,why){lsub='x';const md=MODES[S.mode];checkDaily();const att=meta.att;meta.att='';showMeta(nb&&sc>0?'최고 기록! '+sc+'웨이브':sc>0?sc+'웨이브 버텼어요':'아쉬워요! 다시 해 봐요',(nb&&sc>0?'<b class="rnew">NEW 최고 기록</b>':'')+'<p class="rsk">게임 오버 · '+why+' · <em style="color:'+md.c+'">'+md.n+'</em></p><div class="rst">'+rsCell('w',sc,'','웨이브')+rsCell('k',S.kills,'','처치')+rsCell('s',S.gotShard+(S.misS||0),'+','보석')+rsCell('g',S.gotGold||0,'+','골드')+'</div>'+(()=>{const tu=topUnits();return tu.length?'<div class="race"><small>이번 판 에이스</small><div>'+tu.map(id=>'<span style="--gc:'+GC[UI[id].g]+'">'+mini(id,54)+'<b>'+UI[id].n+'</b></span>').join('')+'</div></div>':''})()+(S.gotSh?'<p class="rsh">'+mini(S.shId,26)+'<span>'+UI[S.shId].n+' 조각 <b>+'+S.gotSh+'</b> · '+(cards[S.shId]||0)+'/'+(mOpen(S.shId)?(hlvNeed(S.shId)||{c:'최대'}).c:MUC)+'</span></p>':'')+(att?'<b class="att">'+att+'</b>':'')+(S.cleared&&S.mode<3?'<br><b class="unl">'+MODES[S.mode+1].n+' 난이도가 열렸어요!</b>':'')+(S.boss&&S.boss.b?'<br><span class="tipc">'+({golem:'다음엔 마법사를 더 키워 봐요',giant:'다음엔 전사·궁수를 더 키워 봐요',bat:'술사로 기절시킨 뒤 때려 봐요',dragon:'직업을 여러 종류 섞어서 용왕을 상대해 봐요'}[S.boss.b.k]||'')+'</span>':'')+(S.misS?'<br><span class="tipc">일일 미션 보석 +'+S.misS+' 포함</span>':'')+(S.kills===0&&!S.boss?'<br><span class="tipc">아래 소환 버튼으로 영웅을 불러 몬스터를 막아요</span>':'')+(S.coin>=500?'<br><span class="tipc">코인 '+S.coin.toLocaleString()+'개를 남겼어요 · 다음엔 강화에 써 봐요</span>':'')+gnudHTML()+'<button class="rcb" id="rcbtn">기록 카드 만들기</button>');rsCount();if(att){snd('hero');vib([30,30,60])}}
+function showOver(nb,sc,why){lsub='x';const md=MODES[S.mode];checkDaily();const att=meta.att;meta.att='';showMeta(nb&&sc>0?'최고 기록! '+sc+'웨이브':sc>0?sc+'웨이브 버텼어요':'아쉬워요! 다시 해 봐요',(nb&&sc>0?'<b class="rnew">NEW 최고 기록</b>':'')+'<p class="rsk">게임 오버 · '+why+' · <em style="color:'+md.c+'">'+md.n+'</em></p><div class="rst">'+rsCell('w',sc,'','웨이브')+rsCell('k',S.kills,'','처치')+rsCell('s',S.gotShard+(S.misS||0),'+','보석')+rsCell('g',S.gotGold||0,'+','골드')+'</div>'+(()=>{const tu=topUnits();return tu.length?'<div class="race"><small>이번 판 에이스</small><div>'+tu.map(id=>'<span style="--gc:'+GC[UI[id].g]+'">'+mini(id,54)+'<b>'+UI[id].n+'</b></span>').join('')+'</div></div>':''})()+(S.gotSh?'<p class="rsh">'+mini(S.shId,26)+'<span>'+UI[S.shId].n+' 조각 <b>+'+S.gotSh+'</b> · '+(cards[S.shId]||0)+'/'+(mOpen(S.shId)?(hlvNeed(S.shId)||{c:'최대'}).c:MUC)+'</span></p>':'')+(att?'<b class="att">'+att+'</b>':'')+(S.cleared&&S.mode<3?'<br><b class="unl">'+MODES[S.mode+1].n+' 난이도가 열렸어요!</b>':'')+(S.boss&&S.boss.b?'<br><span class="tipc">'+({golem:'다음엔 마법사를 더 키워 봐요',giant:'다음엔 전사·궁수를 더 키워 봐요',bat:'술사로 기절시킨 뒤 때려 봐요',dragon:'직업을 여러 종류 섞어서 용왕을 상대해 봐요'}[S.boss.b.k]||'')+'</span>':'')+(window.FB_CONFIG&&sc>0?'<span id="rkline" class="rkline"'+(FB.endTxt?'':' hidden')+'>'+(FB.endTxt||'')+'</span>':'')+(S.misS?'<br><span class="tipc">일일 미션 보석 +'+S.misS+' 포함</span>':'')+(S.kills===0&&!S.boss?'<br><span class="tipc">아래 소환 버튼으로 영웅을 불러 몬스터를 막아요</span>':'')+(S.coin>=500?'<br><span class="tipc">코인 '+S.coin.toLocaleString()+'개를 남겼어요 · 다음엔 강화에 써 봐요</span>':'')+gnudHTML()+'<button class="rcb" id="rcbtn">기록 카드 만들기</button>');rsCount();if(att){snd('hero');vib([30,30,60])}}
 $('start').onclick=()=>{unlockAudio();start()};
 
 // ===== record card (1080x1920) =====
@@ -2185,8 +2186,15 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-sh],[dat
  renderLobby()});
 setInterval(()=>{if(!$('ov').hidden&&ltab==='shop'){const b=document.querySelector('[data-sh="chest"]');if(b){const cl=chestLeft();if(cl&&b.textContent!==hm(cl)+' 뒤')b.textContent=hm(cl)+' 뒤';else if(!cl&&b.disabled)renderLobby()}}},20000);
 // ===== online: Firebase login · cloud save · ranking (only when firebase-config.js gives window.FB_CONFIG) =====
-const FB={on:false,ready:false,user:null,db:null,auth:null,m:null,name:'',rk:'w',md:-1,rows:null,err:'',busy:false,pushT:0};
+const FB={pr:{},feed:[],unsub:null,subKey:'',rowKey:'',endTxt:'',edit:false,on:false,ready:false,user:null,db:null,auth:null,m:null,name:'',rk:'w',md:-1,rows:null,err:'',busy:false,pushT:0};
 const FBV='10.12.2';
+// 검수·자동화 브라우저는 서버에 아무것도 쓰지 않아요(순위·저장·접속 기록). 순위 읽기만 해요.
+const RT=false; // 순위표 실시간(onSnapshot). false면 한 번만 읽기
+const QA=(()=>{try{return !!navigator.webdriver||/[?&]qa\b/.test(location.search)}catch(e){return false}})();
+// 순위표에서 빼는 기록: 12-15 서버 연결 확인 때 남은 시험 기록
+const HIDE=new Set(['10Qtus4GIXfaenlmnry6jZaRVb12']);
+const agoTxt=ms=>{const d=Math.max(0,Date.now()-ms)/1000;return d<60?'방금':d<3600?Math.floor(d/60)+'분 전':d<86400?Math.floor(d/3600)+'시간 전':Math.floor(d/86400)+'일 전'};
+const tsMs=t=>t&&t.toMillis?t.toMillis():0;
 const inApp=()=>/KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(|Line\/|DaumApps|everytimeApp|; wv\)/i.test(navigator.userAgent);
 function wkey(d){d=d||new Date();const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=t.getUTCFullYear();const w=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7);return y+'-W'+String(w).padStart(2,'0')}
 const lbKey=(p,md)=>(window.BBP||'')+(p==='d'?'d-'+dkey():'w-'+wkey())+'-m'+md;
@@ -2209,24 +2217,40 @@ async function fbPull(){const M=FB.m;if(!M||!FB.user)return;try{const r=await M.
    best=meta.best[meta.mode]||0;try{localStorage.setItem('bb4_cards',JSON.stringify(cards));localStorage.setItem('bb4_meta',JSON.stringify(meta))}catch(e){}}
   fbPush(true);if(!S.on)renderLobby()}catch(e){console.warn('fb pull',e)}}
 function fbSave(){if(!FB.ready)return;clearTimeout(FB.pushT);FB.pushT=setTimeout(()=>fbPush(),2500)}
-async function fbPush(now){const M=FB.m;if(!M||!FB.user)return;try{await M.setDoc(M.doc(FB.db,'users',FB.user.uid),{meta:JSON.stringify(meta),cards:JSON.stringify(cards),name:fbName(),updatedAt:M.serverTimestamp()})}catch(e){console.warn('fb push',e)}}
+async function fbPush(now){const M=FB.m;if(!M||!FB.user||QA)return;try{await M.setDoc(M.doc(FB.db,'users',FB.user.uid),{meta:JSON.stringify(meta),cards:JSON.stringify(cards),name:fbName(),updatedAt:M.serverTimestamp()})}catch(e){console.warn('fb push',e)}}
 // ===== visitors: Google Analytics (console realtime) + "지금 N명 수비 중" (Firestore heartbeat, shown at 5+) =====
 const LIVE={n:0,t:0,on:false,show:false,MIN:5,BEAT:180e3,WIN:6*60e3};
 async function anInit(g,app,C){if(!C.measurementId)return;try{const an=await import(g+'firebase-analytics.js');if(!(await an.isSupported()))return;FB.an=an.getAnalytics(app);FB.ev=an.logEvent}catch(e){console.warn('fb an',e)}}
 function anEv(n,p){try{if(FB.an&&FB.ev)FB.ev(FB.an,n,p||{})}catch(e){}}
 function liveShow(v){LIVE.show=!!v;const el=$('llive');if(!el)return;const ok=LIVE.show&&LIVE.n>=LIVE.MIN;el.hidden=!ok;if(ok)el.innerHTML='<i></i>지금 '+LIVE.n.toLocaleString()+'명 수비 중'}
 async function liveBeat(){const M=FB.m;if(!M||!FB.user||document.hidden)return;LIVE.t=Date.now();
- try{await M.setDoc(M.doc(FB.db,'on',FB.user.uid),{at:M.serverTimestamp()})}catch(e){console.warn('fb live',e);return}
+ if(!QA)try{await M.setDoc(M.doc(FB.db,'on',FB.user.uid),{at:M.serverTimestamp()})}catch(e){console.warn('fb live',e);return}
  try{const q=M.query(M.collection(FB.db,'on'),M.where('at','>=',M.Timestamp.fromMillis(Date.now()-LIVE.WIN)));const r=await M.getCountFromServer(q);LIVE.n=r.data().count|0}catch(e){console.warn('fb live n',e);LIVE.n=0}
- liveShow(LIVE.show)}
+ liveShow(LIVE.show);const rl=$('rklive');if(rl){rl.hidden=LIVE.n<LIVE.MIN;rl.innerHTML='<i></i>지금 '+LIVE.n+'명 수비 중'}}
 function liveStart(){if(LIVE.on)return;LIVE.on=true;liveBeat();setInterval(liveBeat,LIVE.BEAT);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-LIVE.t>LIVE.BEAT)liveBeat()})}
-async function fbRun(md){anEv('game_start',{mode:md|0});const M=FB.m;if(!M||!FB.user)return;try{await M.setDoc(M.doc(FB.db,'run',FB.user.uid),{at:M.serverTimestamp(),mode:md|0})}catch(e){console.warn('fb run',e)}}
-async function fbEnd(sc,md){anEv('game_end',{mode:md|0,wave:Math.floor(sc)||0});const M=FB.m;if(!M||!FB.user||!(sc>0))return;const inn=Math.min(80,Math.floor(sc));
- for(const p of ['w']){try{const ref=M.doc(FB.db,'lb',lbKey(p,md),'e',FB.user.uid);const r=await M.getDoc(ref);if(r.exists()&&(r.data().inn||0)>=inn)continue;
-  await M.setDoc(ref,{name:fbName(),inn,mode:md,at:M.serverTimestamp()})}catch(e){console.warn('fb lb',e)}}
+async function fbRun(md){anEv('game_start',{mode:md|0});rkUnsub();const M=FB.m;if(!M||!FB.user||QA)return;try{await M.setDoc(M.doc(FB.db,'run',FB.user.uid),{at:M.serverTimestamp(),mode:md|0})}catch(e){console.warn('fb run',e)}}
+async function fbEnd(sc,md){anEv('game_end',{mode:md|0,wave:Math.floor(sc)||0});FB.endTxt='';const M=FB.m;if(!M||!FB.user||!(sc>0)||QA)return;const inn=Math.min(80,Math.floor(sc));
+ const key=lbKey('w',md);let best=inn,up=false;
+ try{const ref=M.doc(FB.db,'lb',key,'e',FB.user.uid);const r=await M.getDoc(ref);const old=r.exists()?(r.data().inn|0):0;
+  if(old>=inn)best=old;else{await M.setDoc(ref,{name:fbName(),inn,mode:md,at:M.serverTimestamp()});up=true}
+  let rank=0;try{const c=await M.getCountFromServer(M.query(M.collection(FB.db,'lb',key,'e'),M.where('inn','>',best)));rank=(c.data().count|0)+1}catch(e){}
+  FB.endTxt=rank?(up?(old?'이번 주 내 기록 경신! ':'')+'이번 주 '+MODES[md].n+' 순위 '+rank+'위로 올라갔어요':'이번 주 '+MODES[md].n+' 순위 '+rank+'위 · 내 이번 주 최고 '+best+'웨이브'):(up?'이번 주 순위에 올라갔어요':'');
+  if(rank)FB.pr[key]=rank}catch(e){console.warn('fb lb',e)}
+ const el=document.getElementById('rkline');if(el&&FB.endTxt){el.textContent=FB.endTxt;el.hidden=false}
  FB.rows=null}
-async function fbRename(){const M=FB.m;if(!M||!FB.user)return;for(const p of ['w'])for(let md=0;md<MODES.length;md++){try{const ref=M.doc(FB.db,'lb',lbKey(p,md),'e',FB.user.uid);const r=await M.getDoc(ref);if(r.exists())await M.updateDoc(ref,{name:fbName()})}catch(e){}}FB.rows=null;fbRefresh()}
-async function fbLoadRank(){const M=FB.m;if(!M||!FB.ready||FB.busy)return;FB.busy=true;try{const q=M.query(M.collection(FB.db,'lb',lbKey(FB.rk,fbMd()),'e'),M.orderBy('inn','desc'),M.limit(50));const s=await M.getDocs(q);FB.rows=s.docs.map(d=>Object.assign({id:d.id},d.data()))}catch(e){console.warn('fb rank',e);FB.rows=[]}FB.busy=false;fbRefresh()}
+async function fbRename(){const M=FB.m;if(!M||!FB.user||QA)return;for(const p of ['w'])for(let md=0;md<MODES.length;md++){try{const ref=M.doc(FB.db,'lb',lbKey(p,md),'e',FB.user.uid);const r=await M.getDoc(ref);if(r.exists())await M.updateDoc(ref,{name:fbName()})}catch(e){}}FB.rows=null;fbRefresh()}
+async function rkOnce(){const M=FB.m;if(!M||!FB.ready||FB.busy)return;const key=lbKey(FB.rk,fbMd());if(FB.rowKey===key&&FB.rows)return;FB.busy=true;FB.rowKey=key;try{const q=M.query(M.collection(FB.db,'lb',key,'e'),M.orderBy('inn','desc'),M.limit(30));const s=await M.getDocs(q);FB.rows=s.docs.map(d=>Object.assign({id:d.id},d.data())).filter(r=>!HIDE.has(r.id))}catch(e){console.warn('fb rank',e);FB.rows=[]}FB.busy=false;rkPaint()}
+function rkSub(){const M=FB.m;if(!RT){rkOnce();return}if(!M||!FB.ready||!M.onSnapshot)return;const key=lbKey(FB.rk,fbMd());if(FB.unsub&&FB.subKey===key)return;rkUnsub();if(FB.rowKey!==key){FB.rows=null;FB.feed=[];FB.rowKey=key}FB.subKey=key;let first=true;
+ const q=M.query(M.collection(FB.db,'lb',key,'e'),M.orderBy('inn','desc'),M.limit(30));
+ FB.unsub=M.onSnapshot(q,s=>{const me=FB.user&&FB.user.uid;const rows=s.docs.map(d=>Object.assign({id:d.id},d.data())).filter(r=>!HIDE.has(r.id));
+   if(!first)s.docChanges().forEach(c=>{if(c.type==='removed'||HIDE.has(c.doc.id)||c.doc.id===me)return;const d=c.doc.data();FB.feed.unshift({n:d.name||'용사',inn:d.inn|0,t:Date.now()});FB.feed=FB.feed.slice(0,3)});
+   first=false;const ri=rows.findIndex(r=>r.id===me)+1,pv=FB.pr[key]||0;FB.rise=pv&&ri&&ri<pv?ri:0;if(ri)FB.pr[key]=ri;FB.rows=rows;rkPaint()},
+  e=>{console.warn('fb rank',e);if(FB.rows===null)FB.rows=[];rkUnsub();rkPaint()})}
+function rkUnsub(){if(FB.unsub){try{FB.unsub()}catch(e){}}FB.unsub=null;FB.subKey=''}
+function rkVis(){return !document.hidden&&!S.on&&!$('ov').hidden&&typeof ltab!=='undefined'&&ltab==='rec'&&!!document.getElementById('rkl')}
+setInterval(()=>{if(!FB.ready||!RT)return;if(rkVis()){if(!FB.unsub)rkSub()}else rkUnsub()},2500);document.addEventListener('visibilitychange',()=>{if(document.hidden)rkUnsub()});
+function rkPaint(){const el=document.getElementById('rkl');if(!el)return;el.innerHTML=rankRows();if(FB.rise){const r=el.querySelector('tr.me');if(r)r.classList.add('rise');toast('순위가 '+FB.rise+'위로 올랐어요!',1);try{fanfare('win')}catch(e){}FB.rise=0}}
+function fbLoadRank(){rkSub()}
 async function fbGoogle(){const M=FB.m;if(!M||!FB.user)return;if(inApp()){FB.err='카카오톡·인스타 안에서는 구글 로그인이 막혀요. 오른쪽 위 메뉴에서 "다른 브라우저로 열기"를 눌러 크롬이나 사파리로 열어 주세요.';fbRefresh();return}
  const pv=new M.GoogleAuthProvider();FB.err='';try{await M.linkWithPopup(FB.user,pv);FB.user=FB.auth.currentUser;fbPush(true)}
  catch(e){const c=e&&e.code||'';
@@ -2239,17 +2263,25 @@ function fbHTML(){if(!window.FB_CONFIG)return '';
  let h='<div class="fbx"><h3>온라인 순위</h3>';
  if(!FB.ready)h+='<p class="lus">'+(FB.err||'서버에 연결하는 중…')+'</p>';
  else{h+='<div class="fbacc">'+(isG()?'<span>구글 계정으로 저장 중</span><button data-fb="out" class="fbs">로그아웃</button>':'<span>게스트로 저장 중 · 기기를 바꾸면 사라질 수 있어요</span><button data-fb="g" class="fbg">구글로 저장</button>')+'</div>'+
-  '<div class="fbnm"><input id="fbnick" maxlength="12" placeholder="순위에 보일 이름" value="'+esc(fbName())+'"><button data-fb="nick" class="fbs">이름 저장</button></div>'+
   (FB.err?'<p class="fberr">'+esc(FB.err)+'</p>':'')+
-  '<div class="fbtab one"><b>이번 주 순위</b><small>월요일마다 새로 시작</small></div><div class="fbmd">'+MODES.map((m,k)=>'<button data-fbm="'+k+'" style="'+(k===fbMd()?'background:'+m.c+';color:#23104a':'color:'+m.c)+'">'+m.n+'</button>').join('')+'</div><div id="rkl">'+rankRows()+'</div>';
-  if(FB.rows===null)setTimeout(fbLoadRank,0)}
+  '<div class="fbtab one"><b>이번 주 순위</b><small>판이 끝나면 자동 등록 · 월요일마다 새로 시작</small></div><p class="llive rklive" id="rklive" '+(LIVE.n>=LIVE.MIN?'':'hidden')+'><i></i>지금 '+LIVE.n+'명 수비 중</p>'+'<div class="fbmd">'+MODES.map((m,k)=>'<button data-fbm="'+k+'" style="'+(k===fbMd()?'background:'+m.c+';color:#23104a':'color:'+m.c)+'">'+m.n+'</button>').join('')+'</div><div id="rkl">'+rankRows()+'</div>'+nameHTML();
+  setTimeout(rkSub,0)}
  return h+'</div>'}
-function rankRows(){if(FB.rows===null)return '<p class="lus">순위를 불러오는 중…</p>';if(!FB.rows.length)return '<p class="lus">아직 기록이 없어요. 첫 번째 주인공이 돼 보세요!</p>';
- const me=FB.user&&FB.user.uid;return '<table class="rec rk"><tr><th>순위</th><th>이름</th><th>웨이브</th></tr>'+FB.rows.map((r,k)=>'<tr'+(r.id===me?' class="me"':'')+'><td>'+(k<3?['🥇','🥈','🥉'][k]:k+1)+'</td><td>'+esc(r.name||'용사')+'</td><td><b>'+(r.inn|0)+'</b></td></tr>').join('')+'</table>'}
+function rankRows(){if(FB.rows===null)return '<p class="lus">순위를 불러오는 중…</p>';
+ const me=FB.user&&FB.user.uid,rows=FB.rows;let news='';
+ if(FB.feed.length){const f=FB.feed[0];news='<p class="rknews"><i></i>'+agoTxt(f.t)+' '+esc(f.n)+' · '+f.inn+'웨이브 기록</p>'}
+ else{const rc=rows.filter(r=>r.id!==me).reduce((a,r)=>tsMs(r.at)>tsMs(a&&a.at)?r:a,null);if(rc&&Date.now()-tsMs(rc.at)<864e5)news='<p class="rknews old">최근 기록 · '+agoTxt(tsMs(rc.at))+' '+esc(rc.name||'용사')+' '+(rc.inn|0)+'웨이브</p>'}
+ if(!rows.length)return news+'<p class="lus">이번 주 기록이 아직 없어요. 한 판 끝내면 바로 1위로 올라가요!</p>';
+ const mine=rows.findIndex(r=>r.id===me);
+ return news+'<table class="rec rk"><tr><th>순위</th><th>이름</th><th>웨이브</th></tr>'+rows.map((r,k)=>'<tr'+(r.id===me?' class="me"':'')+'><td>'+(k<3?['🥇','🥈','🥉'][k]:k+1)+'</td><td>'+esc(r.name||'용사')+(r.id===me?' <small class="rkyou">나</small>':'')+'</td><td><b>'+(r.inn|0)+'</b></td></tr>').join('')+'</table>'+
+  (mine<0?'<p class="lus rkhint">한 판 끝내면 내 기록이 자동으로 올라가요</p>':'')+(rows.length<5?'<p class="lus rkhint">이번 주 기록 '+rows.length+'개 · 월요일까지 겨뤄요</p>':'')}
+function nameHTML(){if(!FB.ready)return '';return FB.edit?'<div class="fbnm"><input id="fbnick" maxlength="12" placeholder="순위에 보일 이름" value="'+esc(fbName())+'"><button data-fb="nick" class="fbs">저장</button><button data-fb="edx" class="fbs">취소</button></div>':'<div class="fbme"><span>순위에 보이는 내 이름 <b>'+esc(fbName())+'</b></span><button data-fb="ed" class="fbs" aria-label="이름 바꾸기">✎ 바꾸기</button></div>'}
 function fbRefresh(){if(typeof ltab!=='undefined'&&ltab==='rec'&&!S.on&&!$('ov').hidden){if(document.activeElement&&document.activeElement.id==='fbnick'){const x=document.querySelector('#lineup .fbx');if(x)x.outerHTML=fbHTML()}else renderLobby()}}
-$('lineup').addEventListener('click',ev=>{const box=ev.target.closest('.fbx');if(!box)return;ev.stopPropagation();const bm=ev.target.closest('[data-fbm]');if(bm){FB.md=+bm.dataset.fbm;FB.rows=null;snd('click');fbRefresh();return}const b=ev.target.closest('[data-fb]');if(!b)return;unlockAudio();snd('click');const a=b.dataset.fb;
+$('lineup').addEventListener('click',ev=>{const box=ev.target.closest('.fbx');if(!box)return;ev.stopPropagation();const bm=ev.target.closest('[data-fbm]');if(bm){FB.md=+bm.dataset.fbm;rkUnsub();FB.rows=null;FB.feed=[];snd('click');fbRefresh();return}const b=ev.target.closest('[data-fb]');if(!b)return;unlockAudio();snd('click');const a=b.dataset.fb;
  if(a==='g')fbGoogle();else if(a==='out')fbOut();
- else if(a==='nick'){const v=($('fbnick').value||'').trim().slice(0,12);if(!v){toast('이름을 적어 주세요');return}FB.name=v;meta.nick=v;save();fbPush(true);fbRename();FB.rows=null;toast('이름을 저장했어요');fbRefresh()}
+ else if(a==='nick'){const v=($('fbnick').value||'').trim().slice(0,12);if(!v){toast('이름을 적어 주세요');return}FB.name=v;meta.nick=v;save();fbPush(true);fbRename();FB.edit=false;toast('이름을 바꿨어요 · 순위에도 바로 바뀌어요');fbRefresh()}
+ else if(a==='ed'){FB.edit=true;fbRefresh();setTimeout(()=>{const i=$('fbnick');if(i){i.focus();i.select()}},30)}
+ else if(a==='edx'){FB.edit=false;fbRefresh()}
  else if(a==='w'){FB.rk=a;FB.rows=null;fbRefresh()}},true);
 // ===== first screen: login gate =====
 let gateOn=false,gateT=0;
