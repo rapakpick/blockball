@@ -187,6 +187,7 @@ button:disabled{opacity:.4;cursor:default}
 #lmain{flex:1;padding-bottom:10px}
 #ov h2#ovt{font:400 40px/1 "Black Han Sans",sans-serif;margin:8px 0 2px;color:#fff;text-shadow:0 3px 0 #120c38,0 0 18px rgba(180,140,255,.6);letter-spacing:1px}
 .ltag{margin:0;color:#ffe066;font-weight:900;font-size:13px}
+.llive{margin:4px auto 0;display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(18,12,56,.55);color:#fff;font-weight:800;font-size:12px}.llive[hidden]{display:none}.llive i{width:8px;height:8px;border-radius:50%;background:#46e38a;box-shadow:0 0 6px #46e38a;animation:lv 1.6s infinite}@keyframes lv{50%{opacity:.55}}
 #lhero{width:100%;max-width:360px;height:auto;aspect-ratio:12/5;display:block;margin:2px auto 0}
 .lact{position:sticky;bottom:72px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px}
 .lact .big{width:100%;max-width:330px;font-size:26px;padding:16px 10px;background:linear-gradient(#ffe066,#ffb52e);color:#3a2400;border:3px solid #120c38;box-shadow:0 5px 0 #a8630c,0 10px 24px rgba(0,0,30,.5);border-radius:18px}
@@ -520,6 +521,7 @@ body.picking #amg,body.pz #amg{display:none}
   <div id="lmain">
    <h2 id="ovt">블록볼 수비대</h2>
    <p class="ltag" id="ltag">운빨 판타지 디펜스 · 성을 지켜라</p>
+   <p class="llive" id="llive" hidden></p>
    <canvas id="lhero" width="720" height="250" aria-hidden="true"></canvas>
    <p id="ovs"></p>
    <div id="card" hidden></div>
@@ -1854,7 +1856,7 @@ function lobbyHTML(){if(ltab==='shop')return shopHTML();if(ltab==='sum')return s
  if(lsub)return '<h3 class="mdh">난이도</h3>'+modesHTML();
  return '<h3 class="mdh">난이도</h3>'+modesHTML()+'<button class="mycnt" data-gol>신화 영웅 <b>'+mOpenN()+'/12</b> 해금'+(mLocked().some(id=>(cards[id]||0)>=MUC)?' · <span class="mcg">해금할 수 있어요!</span>':' · 영웅 탭에서 확인')+'</button><h3>내 라인업 <small>안 쓸 영웅 4명까지 눌러서 빼요</small></h3><div class="lur">'+POOL8.map(id=>'<div data-ban="'+id+'" class="'+(meta.ban.includes(id)?'ban':'')+'" title="'+UI[id].n+'">'+mini(id,32)+'<i class="lv">Lv'+cardLv(id)+'</i><em>'+UI[id].n+'</em></div>').join('')+'</div>'+(meta.ban.length?'<p class="lus">뺀 영웅: '+meta.ban.map(id=>UI[id].n).join(', ')+(()=>{const bl=REC.filter(r=>r.need.some(alt=>alt.every(x=>meta.ban.includes(x)||(UI[x].g===0&&meta.ban.includes(x))))).map(r=>UI[r.id].n);return bl.length?' · 못 만드는 신화: '+bl.join(', '):' · 막히는 신화는 없어요'})()+'</p>':'')}
 function renderLobby(){const home=ltab==='home';$('lbest').textContent=meta.best[meta.mode]||0;$('lshard').textContent=meta.shard.toLocaleString();$('lgold').textContent=(meta.gold||0).toLocaleString();const LD=lobbyDots();$('lmail').classList.toggle('dot',LD.mail);
- $('ov').classList.toggle('bgl',!!(LBG&&home&&!lsub));if(!(LBG&&home&&!lsub)){$('ov').style.backgroundSize='';$('ov').style.backgroundPosition='';LBGK=''}$('ovt').hidden=!home;$('ltag').hidden=!home||!!lsub;$('lhero').hidden=!home||!!lsub;$('ovs').hidden=!home||!lsub;$('lact').hidden=!home;$('lhome').hidden=!lsub;$('lact').classList.toggle('rsl',!!lsub);
+ $('ov').classList.toggle('bgl',!!(LBG&&home&&!lsub));if(!(LBG&&home&&!lsub)){$('ov').style.backgroundSize='';$('ov').style.backgroundPosition='';LBGK=''}$('ovt').hidden=!home;$('ltag').hidden=!home||!!lsub;if(typeof liveShow==='function')liveShow(home&&!lsub);$('lhero').hidden=!home||!!lsub;$('ovs').hidden=!home||!lsub;$('lact').hidden=!home;$('lhome').hidden=!lsub;$('lact').classList.toggle('rsl',!!lsub);
  $('start').innerHTML=(lsub?'다시 하기':'전투 시작')+'<small>'+MODES[meta.mode].n+(meta.best[meta.mode]?' · 최고 '+meta.best[meta.mode]+'웨이브':' · 기록 없음')+'</small>';$('start').disabled=false;
  document.querySelectorAll('.lnav [data-lt]').forEach(b=>{b.classList.toggle('on',b.dataset.lt===ltab);const lt=b.dataset.lt,dot=(lt==='sum'&&LD.sum)||(lt==='shop'&&LD.shop)||(lt==='hero'&&(LD.hero||U.some(u=>seen(u.id)&&!meta.dexV.includes(u.id))))||(lt==='mis'&&(LD.mis||(meta.daily&&meta.misV!==meta.daily.date&&meta.daily.list.some(m=>!m.done))));let i=b.querySelector('i');if(dot&&!i)b.insertAdjacentHTML('beforeend','<i></i>');if(!dot&&i)i.remove()});
  $('lineup').innerHTML=lobbyHTML();paintMinis($('lineup'));if(lsub)paintMinis($('ovs'));paintRelics($('lineup'))}
@@ -2038,8 +2040,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 async function fbInit(){const C=window.FB_CONFIG;if(!C||!C.apiKey||!C.projectId)return;FB.on=true;
  try{const g='https://www.gstatic.com/firebasejs/'+FBV+'/';const [a,au,fs]=await Promise.all([import(g+'firebase-app.js'),import(g+'firebase-auth.js'),import(g+'firebase-firestore.js')]);
   FB.m=Object.assign({},au,fs);const app=a.initializeApp(C);FB.auth=au.getAuth(app);FB.db=C.databaseId===null?fs.getFirestore(app):fs.getFirestore(app,C.databaseId||'default');
+  anInit(g,app,C);
   try{await au.getRedirectResult(FB.auth)}catch(e){fbErr(e)}
-  au.onAuthStateChanged(FB.auth,u=>{FB.user=u;if(u){FB.ready=true;fbPull()}else au.signInAnonymously(FB.auth).catch(fbErr);fbRefresh();gateSync()});
+  au.onAuthStateChanged(FB.auth,u=>{FB.user=u;if(u){FB.ready=true;fbPull();liveStart()}else au.signInAnonymously(FB.auth).catch(fbErr);fbRefresh();gateSync()});
  }catch(e){FB.err='서버에 연결하지 못했어요. 기록은 이 기기에 저장돼요.';console.warn('fb',e);fbRefresh();gateSync()}}
 function fbErr(e){console.warn('fb',e);const c=e&&e.code||'';FB.err=c.includes('popup')?'로그인 창이 막혔어요. 다시 눌러 주세요.':c.includes('network')?'인터넷 연결을 확인해 주세요.':c.includes('unauthorized-domain')?'이 주소가 로그인 허용 목록에 없어요.':'로그인이 잠시 안 돼요. 다시 해 볼게요.';FB.busy=false;fbRefresh();gateSync()}
 const fbMd=()=>FB.md<0?meta.mode:FB.md;
@@ -2052,8 +2055,18 @@ async function fbPull(){const M=FB.m;if(!M||!FB.user)return;try{const r=await M.
   fbPush(true);if(!S.on)renderLobby()}catch(e){console.warn('fb pull',e)}}
 function fbSave(){if(!FB.ready)return;clearTimeout(FB.pushT);FB.pushT=setTimeout(()=>fbPush(),2500)}
 async function fbPush(now){const M=FB.m;if(!M||!FB.user)return;try{await M.setDoc(M.doc(FB.db,'users',FB.user.uid),{meta:JSON.stringify(meta),cards:JSON.stringify(cards),name:fbName(),updatedAt:M.serverTimestamp()})}catch(e){console.warn('fb push',e)}}
-async function fbRun(md){const M=FB.m;if(!M||!FB.user)return;try{await M.setDoc(M.doc(FB.db,'run',FB.user.uid),{at:M.serverTimestamp(),mode:md|0})}catch(e){console.warn('fb run',e)}}
-async function fbEnd(sc,md){const M=FB.m;if(!M||!FB.user||!(sc>0))return;const inn=Math.min(80,Math.floor(sc));
+// ===== visitors: Google Analytics (console realtime) + "지금 N명 수비 중" (Firestore heartbeat, shown at 5+) =====
+const LIVE={n:0,t:0,on:false,show:false,MIN:5,BEAT:180e3,WIN:6*60e3};
+async function anInit(g,app,C){if(!C.measurementId)return;try{const an=await import(g+'firebase-analytics.js');if(!(await an.isSupported()))return;FB.an=an.getAnalytics(app);FB.ev=an.logEvent}catch(e){console.warn('fb an',e)}}
+function anEv(n,p){try{if(FB.an&&FB.ev)FB.ev(FB.an,n,p||{})}catch(e){}}
+function liveShow(v){LIVE.show=!!v;const el=$('llive');if(!el)return;const ok=LIVE.show&&LIVE.n>=LIVE.MIN;el.hidden=!ok;if(ok)el.innerHTML='<i></i>지금 '+LIVE.n.toLocaleString()+'명 수비 중'}
+async function liveBeat(){const M=FB.m;if(!M||!FB.user||document.hidden)return;LIVE.t=Date.now();
+ try{await M.setDoc(M.doc(FB.db,'on',FB.user.uid),{at:M.serverTimestamp()})}catch(e){console.warn('fb live',e);return}
+ try{const q=M.query(M.collection(FB.db,'on'),M.where('at','>=',M.Timestamp.fromMillis(Date.now()-LIVE.WIN)));const r=await M.getCountFromServer(q);LIVE.n=r.data().count|0}catch(e){console.warn('fb live n',e);LIVE.n=0}
+ liveShow(LIVE.show)}
+function liveStart(){if(LIVE.on)return;LIVE.on=true;liveBeat();setInterval(liveBeat,LIVE.BEAT);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-LIVE.t>LIVE.BEAT)liveBeat()})}
+async function fbRun(md){anEv('game_start',{mode:md|0});const M=FB.m;if(!M||!FB.user)return;try{await M.setDoc(M.doc(FB.db,'run',FB.user.uid),{at:M.serverTimestamp(),mode:md|0})}catch(e){console.warn('fb run',e)}}
+async function fbEnd(sc,md){anEv('game_end',{mode:md|0,wave:Math.floor(sc)||0});const M=FB.m;if(!M||!FB.user||!(sc>0))return;const inn=Math.min(80,Math.floor(sc));
  for(const p of ['d','w']){try{const ref=M.doc(FB.db,'lb',lbKey(p,md),'e',FB.user.uid);const r=await M.getDoc(ref);if(r.exists()&&(r.data().inn||0)>=inn)continue;
   await M.setDoc(ref,{name:fbName(),inn,mode:md,at:M.serverTimestamp()})}catch(e){console.warn('fb lb',e)}}
  FB.rows=null}
@@ -2101,7 +2114,7 @@ function gnudHTML(){if(!window.FB_CONFIG||!FB.ready||isG()||meta.gNudge)return '
 fbInit();
 document.querySelectorAll('.dock [data-tab]').forEach(b=>b.insertAdjacentHTML('afterbegin',gi(b.dataset.tab,22)));$('myth').insertAdjacentHTML('afterbegin',gi('d',19));$('tmr').insertAdjacentHTML('beforebegin','<span class="tmi">'+gi('tm',18)+'</span>');
 window.claude?.hot?.snapshot?.(()=>({best}));
-window.__bb={bossOf,BUILDS,BOSS,SYN,interest,calcSyn,useSkill,doSkill,SKD,sy,cost,freeSlots,get cardQ(){return cardQ},BG,bgmLevels,bgmToggle,get bgmOn(){return bgmOn},end,pos,drawUnit,openPick,PKI,choosePick,showIng,get hil(){return hil},PK,get SL(){return SL},get H(){return H},get sheet(){return sheet},get S(){return S},set S(v){S=v},step,summon,merge,moveUnit,upgrade,upScout,upMyth,mergeAll,branch,myth,start,recipe,cast,SKL,meta,MODES,openBox,bank,get zones(){return zones},REC,UI,U,mk,buy,luck,gamble,sell,canMerge,plan,H0,get sel(){return sel},set sel(v){sel=v},set tab(v){tab=v;ui()},ui,showMeta,makeCard,showCard,checkDaily,today,SPC,giftMyth,get mfx(){return mfx},setSpc(i){spcOv=i},TUNE,set first(v){},get cards(){return cards},get TRC(){return TRC},tr,trPick,mUnlock,shardEnd,progFix,showOver};
+window.__bb={bossOf,BUILDS,BOSS,SYN,interest,calcSyn,useSkill,doSkill,SKD,sy,cost,freeSlots,get cardQ(){return cardQ},BG,bgmLevels,bgmToggle,get bgmOn(){return bgmOn},end,pos,drawUnit,openPick,PKI,choosePick,showIng,get hil(){return hil},PK,get SL(){return SL},get H(){return H},get sheet(){return sheet},get S(){return S},set S(v){S=v},step,summon,merge,moveUnit,upgrade,upScout,upMyth,mergeAll,branch,myth,start,recipe,cast,SKL,meta,MODES,openBox,bank,get zones(){return zones},REC,UI,U,mk,buy,luck,gamble,sell,canMerge,plan,H0,get sel(){return sel},set sel(v){sel=v},set tab(v){tab=v;ui()},ui,showMeta,makeCard,showCard,checkDaily,today,SPC,giftMyth,get mfx(){return mfx},setSpc(i){spcOv=i},TUNE,set first(v){},get cards(){return cards},get TRC(){return TRC},get LIVE(){return LIVE},liveShow,tr,trPick,mUnlock,shardEnd,progFix,showOver};
 fit();checkDaily();if(!meta.games)meta.mode=0;showMeta('블록볼 수비대','');ui();requestAnimationFrame(loop);gateOpen();
 {let vt=0;const vfit=()=>{const h=window.visualViewport?visualViewport.height:innerHeight;document.documentElement.style.setProperty('--vh',Math.round(h)+'px');requestAnimationFrame(fit)},vq=()=>{clearTimeout(vt);vt=setTimeout(vfit,120)};addEventListener('resize',vq);addEventListener('orientationchange',vq);if(window.visualViewport)visualViewport.addEventListener('resize',vq);document.addEventListener('visibilitychange',vq);vfit();setTimeout(vfit,500);setTimeout(vfit,1500);if(window.ResizeObserver){let rt=0;new ResizeObserver(()=>{cancelAnimationFrame(rt);rt=requestAnimationFrame(fit)}).observe(document.querySelector('main'))}}
 

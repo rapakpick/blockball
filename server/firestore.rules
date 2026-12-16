@@ -27,6 +27,15 @@ service cloud.firestore {
         && request.resource.data.mode >= 0 && request.resource.data.mode <= 3;
     }
 
+    // 지금 접속 중: 3분마다 내 칸에 서버 시각만 기록, 인원 세기는 로그인한 사람만
+    match /on/{uid} {
+      allow list: if signedIn();
+      allow create, update: if isMe(uid)
+        && request.resource.data.keys().hasOnly(['at'])
+        && request.resource.data.at == request.time;
+      allow delete: if isMe(uid);
+    }
+
     // 순위: 누구나 보기, 내 칸만 쓰기
     match /lb/{board}/e/{uid} {
       allow read: if true;
